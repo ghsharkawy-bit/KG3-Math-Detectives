@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Detectives | KG Section</title>
+<style>
+:root{--navy:#10164d;--purple:#6624a6;--cyan:#20c5d5;--yellow:#ffca28;--lime:#a7df35;--ink:#17204d}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;background:radial-gradient(circle at top,#35358c,#10133f 65%);color:white;min-height:100vh;padding:18px}
+.wrap{max-width:980px;margin:auto}
+header{text-align:center;padding:12px 10px 18px}
+.school{font-size:clamp(13px,2vw,17px);font-weight:800;letter-spacing:.08em;color:#b9eaf0}
+h1{margin:8px 0 2px;font-size:clamp(42px,8vw,76px);line-height:1;color:var(--yellow);text-shadow:4px 5px 0 #8b4b00,0 8px 18px #0008}
+.subtitle{font-size:clamp(17px,3vw,25px);font-weight:900;color:#fff;margin:10px 0}
+.prepared{font-size:14px;color:#d9e4ff;margin-top:10px}
+.ribbon{display:inline-block;background:var(--cyan);color:#071a51;font-weight:900;padding:9px 24px;border-radius:8px;transform:rotate(-1deg);margin:8px}
+.panel{background:#fff;color:var(--ink);border:5px solid var(--cyan);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 12px 0 #080d35,0 20px 35px #0005}
+.topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.pill{background:#fff2bf;border:2px solid #f0b900;border-radius:30px;padding:8px 14px;font-weight:900}
+.progress{height:12px;background:#e5e8f5;border-radius:20px;overflow:hidden;margin:10px 0 22px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:width .3s}
+.clue{background:#f2f4ff;border:2px dashed #858bd0;border-radius:18px;padding:18px;text-align:center}
+.emoji{font-size:48px}
+.question{font-size:clamp(22px,4vw,32px);font-weight:900;margin:8px 0;color:#1b2359}
+.hint{font-size:16px;color:#555f89;margin:0}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.answer{border:3px solid #d8dcf0;background:#fff;border-radius:16px;padding:16px 10px;font-size:clamp(22px,4vw,30px);font-weight:900;color:#20275d;cursor:pointer;transition:.15s;min-height:68px}
+.answer:hover{transform:translateY(-2px);border-color:var(--cyan);background:#effdff}
+.answer:disabled{cursor:default;opacity:1}
+.answer.correct{background:#e8f9df;border-color:#75bd31;color:#27631a}
+.answer.wrong{background:#ffe8e8;border-color:#e56b6b;color:#9c2525}
+.feedback{min-height:30px;text-align:center;font-weight:900;font-size:18px;margin:10px 0}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+button.primary{border:0;border-radius:30px;background:var(--purple);color:#fff;font-size:17px;font-weight:900;padding:13px 25px;cursor:pointer;box-shadow:0 5px 0 #3b1265}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+.start{text-align:center}
+.start p{font-size:18px;line-height:1.5;color:#4c527a}
+.bigicon{font-size:74px}
+.levels{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0}
+.level{border:2px solid #b9bde0;border-radius:20px;padding:9px 14px;background:#fff;color:#1b2359;font-weight:800;cursor:pointer}
+.level.active{background:#fff0b0;border-color:#e2a900}
+.footer{text-align:center;color:#cbd5ff;font-size:13px;margin:18px 0 5px}
+.hidden{display:none!important}
+@media(max-width:520px){body{padding:10px}.answers{gap:8px}.answer{padding:12px 6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="school">KG SECTION</div>
+  <h1>Math Detectives</h1>
+  <div class="subtitle">🔎 Spot the Clue • Solve the Challenge • Show Your Thinking</div>
+  <span class="ribbon">ONLINE MATH GAME</span>
+  <div class="prepared">Prepared by Miss Ghada Elsharkawy</div>
+</header>
+
+<main class="panel">
+  <section id="welcome" class="start">
+    <div class="bigicon">🕵️‍♀️ 🧩</div>
+    <h2>Welcome, Math Detectives!</h2>
+    <p>Get ready to investigate numbers, shapes, patterns, and simple math clues. Choose your level and solve the mystery!</p>
+    <div class="levels" aria-label="Choose level">
+      <button class="level active" data-level="easy">KG1–KG2</button>
+      <button class="level" data-level="middle">KG3–Grade 2</button>
+      <button class="level" data-level="challenge">Grades 3–6</button>
+    </div>
+    <button class="primary" id="startBtn">Start the Mission 🚀</button>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="topline">
+      <span class="pill" id="levelLabel">KG1–KG2 Mission</span>
+      <span class="pill">⭐ Score: <span id="score">0</span></span>
+      <span class="pill">🔍 Clue <span id="number">1</span> / 8</span>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="clue">
+      <div class="emoji" id="emoji">🔎</div>
+      <div class="question" id="question"></div>
+      <p class="hint" id="hint">Look carefully and choose the correct answer.</p>
+    </div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="actions">
+      <button class="primary" id="nextBtn" disabled>Next Clue ➜</button>
+    </div>
+  </section>
+
+  <section id="finish" class="start hidden">
+    <div class="bigicon">🏆</div>
+    <h2>Case Closed, Detective!</h2>
+    <p id="resultText"></p>
+    <div style="font-size:24px;margin:15px">🌟 🔎 🌟</div>
+    <button class="primary" id="againBtn">Play Again</button>
+  </section>
+</main>
+<div class="footer">Think • Explore • Solve • Shine!</div>
+</div>
+<script>
+const sets={
+ easy:[
+  ["🔢","What number comes after 4?","Count forward.",["3","5","6","2"],1],
+  ["🍎","You have 2 apples and get 1 more. How many apples?","Count them all.",["2","4","3","1"],2],
+  ["🔺","Which shape has 3 sides?","Look at the shapes.",["Circle","Square","Triangle","Rectangle"],2],
+  ["🐞","How many dots?  ● ● ● ●","Count each dot.",["3","5","4","2"],2],
+  ["🟡","Which shape is round?","It has no corners.",["Triangle","Circle","Square","Star"],1],
+  ["🧸","There are 5 teddy bears. 1 goes away. How many are left?","Take one away.",["4","5","6","3"],0],
+  ["🎨","What comes next? 🔴 🔵 🔴 🔵 ___","Find the repeating pattern.",["🔵","🟢","🔴","🟡"],2],
+  ["🔍","Which number is the biggest?","Compare the numbers.",["2","7","4","5"],1]
+ ],
+ middle:[
+  ["➕","What is 8 + 5?","Use a number line if you need.",["12","13","14","11"],1],
+  ["➖","What is 15 − 7?","Count backwards.",["7","9","8","6"],2],
+  ["🔷","How many sides does a hexagon have?","Think of the shape name.",["5","6","8","4"],1],
+  ["🔢","What number is missing? 10, 20, __, 40","Count by tens.",["25","35","30","50"],2],
+  ["🍬","Mia has 3 bags with 2 sweets in each. How many sweets?","Add equal groups.",["5","6","8","9"],1],
+  ["⏰","How many minutes are in half an hour?","Remember: 1 hour = 60 minutes.",["15","20","30","60"],2],
+  ["📏","Which is the best unit to measure a pencil?","Choose a small length unit.",["Kilometres","Centimetres","Litres","Kilograms"],1],
+  ["🧩","I am an even number between 10 and 14. Who am I?","There is only one answer.",["11","13","12","15"],2]
+ ],
+ challenge:[
+  ["✖️","What is 7 × 8?","Use a multiplication fact.",["54","56","64","48"],1],
+  ["➗","What is 36 ÷ 6?","How many groups of 6?",["5","7","6","8"],2],
+  ["📐","A rectangle is 6 cm long and 3 cm wide. What is its perimeter?","Add all four sides.",["9 cm","18 cm","12 cm","20 cm"],1],
+  ["🔢","What is 25% of 80?","A quarter of 80.",["10","15","20","25"],2],
+  ["🧮","What is 125 + 275?","Add the hundreds and tens.",["300","390","400","410"],2],
+  ["📊","A class has 12 boys and 15 girls. How many students altogether?","Add both groups.",["26","27","28","25"],1],
+  ["🍕","A pizza is cut into 8 equal slices. You eat 3. What fraction is left?","Count the slices remaining.",["3/8","5/8","1/2","8/5"],1],
+  ["🕒","A lesson starts at 9:15 and lasts 45 minutes. When does it finish?","Add 45 minutes.",["9:45","10:00","10:15","10:30"],1]
+ ]
+};
+let level="easy", questions=[], index=0, score=0, answered=false;
+const $=id=>document.getElementById(id);
+document.querySelectorAll(".level").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".level").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active"); level=btn.dataset.level;
+}));
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function start(){
+ questions=shuffle(sets[level]); index=0; score=0;
+ $("score").textContent=score;
+ $("levelLabel").textContent=level==="easy"?"KG1–KG2 Mission":level==="middle"?"KG3–Grade 2 Mission":"Grades 3–6 Mission";
+ $("welcome").classList.add("hidden");$("finish").classList.add("hidden");$("game").classList.remove("hidden");
+ showQuestion();
+}
+function showQuestion(){
+ answered=false; const q=questions[index];
+ $("number").textContent=index+1;$("bar").style.width=(index/8*100)+"%";
+ $("emoji").textContent=q[0];$("question").textContent=q[1];$("hint").textContent=q[2];
+ $("feedback").textContent="";$("nextBtn").disabled=true;
+ $("nextBtn").textContent=index===7?"See My Result 🏆":"Next Clue ➜";
+ const holder=$("answers");holder.innerHTML="";
+ q[3].forEach((answer,i)=>{
+  const b=document.createElement("button");b.className="answer";b.textContent=answer;
+  b.addEventListener("click",()=>choose(i,b));holder.appendChild(b);
+ });
+}
+function choose(choice,button){
+ if(answered)return;answered=true;
+ const q=questions[index];const buttons=[...$("answers").children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q[4])b.classList.add("correct")});
+ if(choice===q[4]){score+=10;$("score").textContent=score;$("feedback").textContent="🎉 Brilliant detective! You found the clue!";}
+ else{$("feedback").textContent="Good try! The correct answer is "+q[3][q[4]]+".";button.classList.add("wrong")}
+ $("nextBtn").disabled=false;
+}
+function next(){if(index<7){index++;showQuestion()}else{finish()}}
+function finish(){
+ $("game").classList.add("hidden");$("finish").classList.remove("hidden");
+ $("bar").style.width="100%";
+ let message=score===80?"Perfect investigation! You are a Math Super Detective!":score>=50?"Fantastic effort! You solved many clues. Keep shining!":"Great effort, detective! Every challenge helps your brain grow. Try again!";
+ $("resultText").textContent=`You earned ${score} out of 80 points. ${message}`;
+}
+$("startBtn").addEventListener("click",start);
+$("nextBtn").addEventListener("click",next);
+$("againBtn").addEventListener("click",()=>{$("finish").classList.add("hidden");$("welcome").classList.remove("hidden")});
+</script>
+</body>
+</html>
